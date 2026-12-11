@@ -5,20 +5,23 @@ body {
 
 header {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-evenly;
     align-items: center;
-
-    position: sticky;
     top: 0;
 
     button {
         position: relative;
-        z-index: 10;
+        z-index: 20;
         background-color: transparent;
 
         @media (min-width:38em) {
             display: none;
         }
+    }
+
+    header {
+        position: relative;
+        z-index:10;
     }
 
     nav {
@@ -33,7 +36,7 @@ header {
         translate: 100% 0%;
         transition: .3s;
 
-        background-color: olive;
+        background-color: #F3F3F6;
 
         @media (min-width: 38em) {
             position: static;
@@ -48,6 +51,12 @@ header {
 
         ul {
             list-style:none;
+            line-height: 1.7;
+
+            @media (max-width: 38em) {
+                position: fixed;
+                top:.5em;
+            }
             
             @media (min-width:38em) {
                 display:flex;
@@ -56,6 +65,9 @@ header {
         }
 
         a {
+            text-decoration: none;
+            color: black;
+
             @media (min-width:38em) {
                 flex-direction:column;
                 border:none;
@@ -73,6 +85,10 @@ header {
         width: 50px;
         height: 50px;
     }
+}
+
+video {
+    max-width: 100%;
 }
 
 img {
