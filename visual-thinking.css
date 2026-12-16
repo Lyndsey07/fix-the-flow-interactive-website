@@ -4,29 +4,42 @@ body {
 
     a {
         text-decoration: none;
-        color: black;
+        color: #1D194E;
     }
 
     h1 {
-        color: black;
+        color: white;
+    }
+
+    .category-title {
+        padding-left: 10px;
+        background-color:#4FBBC2;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }   
+
+    .tekenmethode-detail-title {
+        color: #1D194E;
     }
 }
 
 header {
     display: flex;
-    justify-content: space-evenly;
+    justify-content: space-between;
     align-items: center;
     top: 0;
-    position: relative;
-    z-index:10;
 
     button {
         position: relative;
-        z-index: 20;
+        z-index: 30;
         background-color: transparent;
 
         @media (min-width:38em) {
             display: none;
+        }
+
+        @media (min-width:46em) {
+            justify-content: space-evenly;
         }
 
         &.menu-button {
@@ -47,6 +60,8 @@ header {
         top:0;
         bottom:0;
 
+        z-index: 20;
+
         translate: 100% 0%;
         transition: .3s;
 
@@ -65,11 +80,12 @@ header {
 
         ul {
             list-style:none;
-            line-height: 1.7;
+            line-height: 1.4;
 
             @media (max-width: 38em) {
                 position: fixed;
                 top:.5em;
+                left: 1.2em;
             }
             
             @media (min-width:38em) {
@@ -144,7 +160,7 @@ img {
     .search-input {
         font-size:16px;
         font-family:'Lexend', sans-serif;
-        color:#333333;
+        color:black;
         margin-left:14px;
         outline:none;
         border:none;
@@ -152,7 +168,7 @@ img {
         width:100%;
 
         &::placeholder {
-            color:rgba(0, 0, 0, 0.5);
+            color:#1D194E(0, 0, 0, 0.5);
         }
     }
 }
@@ -162,28 +178,30 @@ article {
     align-items:stretch;
     flex-direction:column;
 
-    .category {
-        background-color:#4FBBC2;
-    }
-
-    .category-title {
-        color:white;
-    }
-
     video {
         align-self:center;
-        border:2px solid #4FBBC2;
+        border:3px solid #4FBBC2;
         max-width: 100%;
     }
 }
 
-li {
+ul {
     display:grid;
-    grid-template-columns:1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(16em, 1fr));
+    gap:2em;
+
+    list-style-type: "";
+    padding:0;
+
+    a {
+        display:grid;
+        gap:.25em;
+    }
 
     img {
-        max-width:275px;
-        max-height:275px;
-        border:2px solid #4FBBC2;
+        display:block;
+        width:100%;
+        height:auto;
+        border:3px solid #4FBBC2;
     }
 }
